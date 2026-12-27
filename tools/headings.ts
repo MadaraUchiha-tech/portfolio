@@ -16,6 +16,7 @@ const HEADINGS = [
 	["quanta", "Quanta", "rewrites its own laws of physics", "#7a2fd0", "#c79bff"],
 	["clawback", "Clawback", "gets back what suppliers overcharge", "#d12f66", "#ffb0c6"],
 	["doublebook", "doublebook", "finds the bug that 21 tests missed", "#d8430f", "#ff7a4d"],
+	["careslot", "CareSlot", "never books one doctor twice", "#d8430f", "#ff7a4d"],
 	["twokey", "Twokey", "makes AI agents ask first", "#0c7a5e", "#5fdcb2"],
 	["bugs", "Bugs I found", "in other people's code", "#0e2b27", "#dfe8e0"],
 ] as const;
