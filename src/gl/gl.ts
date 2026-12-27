@@ -31,6 +31,10 @@ export function context(canvas: HTMLCanvasElement): WebGL2RenderingContext | nul
 	});
 	// Without float targets the simulations cannot run; the page then shows its plain text and pictures.
 	if (!gl?.getExtension("EXT_color_buffer_float")) return null;
+	// Without a graphics card the processor would have to draw, and the page would crawl: still pictures again.
+	const names = gl.getExtension("WEBGL_debug_renderer_info");
+	const card = String(gl.getParameter(names ? names.UNMASKED_RENDERER_WEBGL : gl.RENDERER));
+	if (/swiftshader|llvmpipe|softpipe|software|basic render/i.test(card)) return null;
 	gl.bindVertexArray(gl.createVertexArray());
 	return gl;
 }
