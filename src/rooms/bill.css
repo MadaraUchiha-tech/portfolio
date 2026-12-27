@@ -1,0 +1,207 @@
+.bill {
+	background: var(--pink);
+	color: var(--pine);
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	gap: clamp(2rem, 5vw, 5rem);
+	align-items: center;
+}
+.bill h2 {
+	max-width: 7ch;
+	font-size: clamp(2.25rem, 6.4vw, 6.25rem);
+}
+.bill-words {
+	display: grid;
+	gap: 1.5rem;
+	justify-items: start;
+}
+.bill-result {
+	display: grid;
+	grid-template-columns: auto 1fr;
+	align-items: center;
+	gap: 0.25rem 1.25rem;
+	min-height: 7.5rem;
+	width: 100%;
+}
+.bill-sum {
+	font: 400 clamp(1.75rem, 3vw, 2.75rem) / 1.6 var(--loud);
+	min-width: 5.2ch;
+}
+.bill-said {
+	font-weight: 650;
+	max-width: 26ch;
+}
+.bill-result .button {
+	--drop: var(--pine);
+	--drop-ink: var(--mint);
+	min-height: 2.75rem;
+	padding: 0 1.4rem;
+	font-size: 1rem;
+	justify-self: start;
+	background:
+		radial-gradient(120% 60% at 50% -8%, rgb(255 255 255 / 0.42), rgb(255 255 255 / 0) 60%), var(--drop);
+}
+
+/* The paper lies on the table and hangs over its edge. */
+.bill-desk {
+	position: relative;
+	margin-right: calc(var(--side) * -1.35);
+	padding: 1rem 0 6rem;
+}
+.bill-paper {
+	position: relative;
+	rotate: -4deg;
+	filter: drop-shadow(0 2px 2px rgb(126 34 62 / 0.35)) drop-shadow(0 34px 34px rgb(126 34 62 / 0.38));
+}
+.bill-paper img {
+	display: block;
+	width: 100%;
+	height: auto;
+	/* Torn off at the bottom: the rest of the sheet is empty. */
+	clip-path: polygon(
+		1.6% 0.3%,
+		97.5% 0%,
+		99.4% 98%,
+		92% 96.4%,
+		85% 98.8%,
+		77% 96.6%,
+		70% 98.5%,
+		61% 96.2%,
+		52% 98.9%,
+		44% 97%,
+		35% 99.2%,
+		27% 97%,
+		19% 99%,
+		10% 97.2%,
+		0.6% 99.4%
+	);
+}
+.bill-row {
+	position: absolute;
+	border: 0;
+	padding: 0;
+	background: none;
+	cursor: pointer;
+	touch-action: manipulation;
+}
+.bill-row::before {
+	content: "";
+	position: absolute;
+	inset: 0 -0.6%;
+	background: var(--hot);
+	mix-blend-mode: multiply;
+	opacity: 0.85;
+	transform-origin: left;
+	transform: scaleX(0);
+	border-radius: 0.4em 1em 0.5em 0.9em;
+	transition: transform 0.45s var(--out);
+}
+.bill-row:enabled:hover::before {
+	opacity: 0.16;
+	transform: none;
+	transition: none;
+	background: var(--pine);
+}
+.bill-row.is-found::before {
+	transform: none;
+}
+.bill-row b {
+	position: absolute;
+	right: 101.5%;
+	top: 50%;
+	translate: 0 -50%;
+	font: 400 clamp(0.625rem, 1.15vw, 1.05rem) / 1.7 var(--loud);
+	padding: 0.15em 0.7em 0.05em;
+	border-radius: 99rem;
+	background: var(--pine);
+	color: var(--mint);
+	white-space: nowrap;
+	animation: bill-pop 0.4s var(--spring) both 0.2s;
+}
+@keyframes bill-pop {
+	from {
+		scale: 0;
+	}
+}
+.bill-row.is-right {
+	animation: bill-no 0.35s ease-out;
+}
+@keyframes bill-no {
+	25% {
+		translate: -1.2% 0;
+	}
+	60% {
+		translate: 0.9% 0;
+	}
+}
+
+.bill-note {
+	position: absolute;
+	right: calc(var(--side) * 1.35);
+	bottom: 0;
+	width: min(19rem, 47%);
+	padding: 1.1rem 1.3rem 1.4rem;
+	background: linear-gradient(170deg, #ffdf74, var(--yellow) 55%, #f5b90f);
+	rotate: 3deg;
+	box-shadow: 0 24px 28px -14px rgb(126 34 62 / 0.6);
+	border-radius: 2px 2px 2px 40px / 2px 2px 2px 12px;
+}
+.bill-note h3 {
+	font-size: 1.0625rem;
+	font-weight: 750;
+	margin-bottom: 0.4rem;
+}
+.bill-note dl {
+	display: grid;
+	gap: 0.15rem;
+}
+.bill-note dl div {
+	display: flex;
+	justify-content: space-between;
+	gap: 1rem;
+}
+.bill-note dd {
+	margin: 0;
+	font-weight: 700;
+	font-variant-numeric: tabular-nums;
+}
+
+@media (max-width: 860px) {
+	/* On a phone the paper comes right after its question. */
+	.bill {
+		grid-template-columns: minmax(0, 1fr);
+		gap: 1.25rem;
+	}
+	.bill-words {
+		display: contents;
+	}
+	.bill h2 {
+		max-width: none;
+	}
+	.bill-desk {
+		order: 1;
+		margin-inline: calc(var(--side) * -0.8);
+		padding: 0.5rem 0 13.5rem;
+	}
+	/* Bigger than the screen: the lines have to be hit with a finger, and nobody needs the last column. */
+	.bill-paper {
+		width: 119%;
+		transform-origin: 40% 50%;
+	}
+	.bill-result {
+		order: 2;
+		min-height: 6.5rem;
+	}
+	.bill :is(.about, .links) {
+		order: 3;
+	}
+	.bill-row b {
+		right: auto;
+		left: 1%;
+		font-size: 0.625rem;
+	}
+	.bill-note {
+		width: 16rem;
+		right: calc(var(--side) * 1.2);
+	}
+}

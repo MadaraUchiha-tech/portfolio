@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="color-scheme" content="light dark" />
+<title>Navjeet Singh: software you can play with</title>
+<meta name="description" content="I trained a model, wrote a protocol and evolved a universe. All three are running. Come and break them." />
+<link rel="icon" href="/icon.png" type="image/png" />
+<link rel="apple-touch-icon" href="/icon-180.png" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Navjeet Singh" />
+<meta property="og:description" content="I trained a model, wrote a protocol and evolved a universe. All three are running. Come and break them." />
+<meta property="og:image" content="%VITE_SITE%/preview.jpg" />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta name="twitter:card" content="summary_large_image" />
+<link rel="preload" href="/fonts/boldonse.woff2" as="font" type="font/woff2" crossorigin />
+<script type="module" src="/src/main.ts"></script>
+</head>
+<body>
+<a class="skip" href="#fumetti">Skip to the projects</a>
+
+<header class="hero">
+	<canvas class="hero-canvas" aria-hidden="true"></canvas>
+	<nav class="map" aria-label="Projects">
+		<a href="#fumetti">Fumetti</a>
+		<a href="#bhttp">bhttp</a>
+		<a href="#quanta">Quanta</a>
+		<a href="#clawback">Clawback</a>
+		<a href="#careslot">CareSlot</a>
+		<a href="#twokey">Twokey</a>
+		<a href="#contributions">Open source</a>
+	</nav>
+	<h1 class="name"><span>Navjeet</span> <span>Singh</span></h1>
+	<div class="hero-foot">
+		<p>I trained a model, wrote a protocol and evolved a universe. All three are running. Come and break them.</p>
+		<p class="actions"><a class="button" href="#fumetti">Start playing</a><a class="plain" href="https://github.com/MadaraUchiha-tech">GitHub</a></p>
+	</div>
+</header>
+
+<main>
+<section class="room table" id="fumetti">
+	<div class="table-words">
+		<h2>Who's talking?</h2>
+		<p class="lead">Tap the face that is speaking. My model watched the same recording. Afterwards, we compare.</p>
+		<p class="actions"><button class="button" type="button" data-play>Play with sound</button></p>
+		<div class="table-result" aria-live="polite"></div>
+	</div>
+	<div class="comic"></div>
+	<p class="about">Fumetti writes what people say beside their faces, for somebody who can't follow four voices at a dinner table. I trained the model that finds the speaker: half a million weights, 67 recorded meetings. On five meetings with people it had never seen, 0.3% of 10,061 words got a wrong name. For 34.7% it said it didn't know.</p>
+	<p class="links"><a class="plain" href="https://usefumetti.vercel.app">Open Fumetti</a><a class="plain" href="https://github.com/MadaraUchiha-tech/fumetti">Read its code</a></p>
+	<p class="small">Recording: AMI Meeting Corpus, CC BY 4.0, coloured by me.</p>
+</section>
+
+<section class="room wire" id="bhttp">
+	<div class="wire-words">
+		<h2>Change one byte</h2>
+		<p class="lead">This is a request in bhttp, a web protocol I designed. Pick a byte, turn it, and see what the server does.</p>
+	</div>
+	<p class="wire-answer" aria-hidden="true">200</p>
+	<div class="wire-play"></div>
+	<p class="about">bhttp is HTTP in binary: a two-page spec, then a server and a client in about 1,000 lines of C without libraries. I wrote it a second time in Python, sharing no code, and made the two talk to each other. The server in this room is a copy in TypeScript. I sent 31,841 mangled requests to both, and every answer was the same, byte for byte.</p>
+	<p class="links"><a class="plain" href="https://github.com/MadaraUchiha-tech/bhttp">Read the C code</a></p>
+</section>
+
+<section class="room universe" id="quanta">
+	<canvas class="universe-canvas" aria-label="A field of coloured waves. Drag across it to stir it." role="img"></canvas>
+	<div class="universe-words">
+		<h2>Bend two laws of nature</h2>
+		<p class="lead">Drag the point. Then stir the waves with your hand.</p>
+	</div>
+	<div class="laws"></div>
+	<div class="universe-foot">
+		<p class="about">In Quanta there are thirteen such laws. The universe scores its own physics, keeps the best and mutates it, while creatures with small neural networks live and breed inside.</p>
+		<p class="links"><a class="plain" href="https://quanta-universe.vercel.app/play/">Enter the universe</a><a class="plain" href="https://github.com/MadaraUchiha-tech/quanta">Read its code</a></p>
+	</div>
+</section>
+
+<section class="room bill" id="clawback">
+	<div class="bill-words">
+		<h2>Find the £16.15</h2>
+		<p class="lead">This supplier charges a restaurant too much on four lines. Tap them. Your list of agreed prices is on the note.</p>
+		<div class="bill-result" aria-live="polite"></div>
+		<p class="about">Clawback does this from a photo, writes the claim and waits for the money. On 50 creased, tilted test invoices it read 430 of 433 lines correctly. It asks when it isn't sure, and it never claims the same cent twice.</p>
+		<p class="links"><a class="plain" href="https://useclawback.vercel.app">Open Clawback</a><a class="plain" href="https://github.com/MadaraUchiha-tech/clawback">Read its code</a></p>
+	</div>
+	<div class="bill-desk"></div>
+</section>
+
+<section class="room rush" id="careslot">
+	<div class="rush-words">
+		<h2><span>20 patients,</span> <span>1 appointment</span></h2>
+		<p class="lead">They all press Book at the same moment. Who gets it?</p>
+		<div class="rush-controls"></div>
+	</div>
+	<div class="rush-play"></div>
+	<div class="rush-foot">
+		<p class="about">My clinic app passed all 21 of its tests and still booked one doctor twice. So I wrote doublebook, which sends requests in every order that matters. It found the bug on the fifth. Now each booking locks the doctor's row in the database first, and the others wait. This race is a simulation; the app's own test sends 20 real bookings to PostgreSQL at once.</p>
+		<p class="links"><a class="plain" href="https://github.com/MadaraUchiha-tech/devsecops-python/commit/ad24f79">See the fix</a><a class="plain" href="https://github.com/MadaraUchiha-tech/doublebook">See doublebook</a></p>
+	</div>
+</section>
+
+<section class="room keys" id="twokey">
+	<h2>It takes two</h2>
+	<p class="lead">An AI agent wants to pay £420 back to a customer. Hold both keys to let it.</p>
+	<div class="keys-play"></div>
+	<p class="about">Twokey stands between AI agents and the things they could break. Rules decide what may run, what is refused and what waits for one person or two. What they approve is exactly what gets sent.</p>
+	<p class="links"><a class="plain" href="https://twokey-gateway.vercel.app">Open Twokey</a><a class="plain" href="https://github.com/MadaraUchiha-tech/twokey">Read its code</a></p>
+</section>
+
+<section class="room others" id="contributions">
+	<h2>Bugs I found in other people's code</h2>
+	<ul>
+		<li><a href="https://github.com/encode/django-rest-framework/issues/10187"><b>Django REST framework</b><span>Upload two photos under the same name in a nested form, and one vanished without an error. A maintainer confirmed it.</span></a></li>
+		<li><a href="https://github.com/smithyhq/sqladmin/pull/1216"><b>SQLAdmin</b><span>Sorting a list crashed when two of its columns led to the same table. My fix is in review.</span></a></li>
+		<li><a href="https://github.com/strawberry-graphql/strawberry/issues/4924"><b>Strawberry GraphQL</b><span>Its Base64 type skipped letters it didn't know and handed back the wrong bytes. Reported with a test.</span></a></li>
+	</ul>
+</section>
+</main>
+
+<footer class="end">
+	<h2>Found something broken?</h2>
+	<p class="lead">Good. Tell me, or hire me to break yours.</p>
+	<p class="actions"><a class="button" href="mailto:haarjeet333@gmail.com">Write to me</a><a class="plain" href="https://github.com/MadaraUchiha-tech">GitHub</a></p>
+</footer>
+</body>
+</html>

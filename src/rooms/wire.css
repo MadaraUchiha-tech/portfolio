@@ -1,0 +1,229 @@
+.wire {
+	background: var(--cobalt);
+	color: #e8eefc;
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	gap: 1rem clamp(1.5rem, 4vw, 4rem);
+}
+.wire-words {
+	display: grid;
+	gap: 1rem;
+	align-content: center;
+}
+.wire h2 {
+	font-size: clamp(2.25rem, 5.4vw, 5.5rem);
+}
+.wire-play {
+	grid-column: 1 / -1;
+	display: grid;
+	gap: 1.1rem;
+	margin-bottom: 2rem;
+}
+.wire-bytes {
+	grid-column: 1 / -1;
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.6rem 0.5rem;
+}
+/* Bytes that belong together sit on one strip. */
+.wire-part {
+	display: flex;
+	flex: var(--n) 1 0;
+	border-radius: 1.1rem;
+	background: rgb(255 255 255 / 0.13);
+}
+.wire-part.is-lost {
+	background: rgb(9 16 74 / 0.42);
+}
+.byte {
+	flex: 1;
+	min-width: 3.1rem;
+	min-height: 4.5rem;
+	padding: 0.4rem 0;
+	border: 0;
+	border-radius: 1.1rem;
+	background: none;
+	cursor: pointer;
+	display: grid;
+	place-content: center;
+	justify-items: center;
+	touch-action: manipulation;
+	transition: transform 0.3s var(--spring);
+}
+.byte b {
+	font: 500 clamp(1.25rem, 1.95vw, 1.875rem) / 1.25 var(--bytes);
+}
+.byte small {
+	font: 500 0.8125rem / 1.2 var(--bytes);
+	min-height: 1.2em;
+	opacity: 0.85;
+}
+.byte:hover {
+	background: rgb(255 255 255 / 0.16);
+}
+.byte.is-changed {
+	color: var(--yellow);
+}
+.byte.is-chosen {
+	color: var(--pine);
+	background:
+		radial-gradient(90% 40% at 50% 4%, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0) 90%),
+		radial-gradient(80% 30% at 50% 102%, rgb(255 230 200 / 0.6), rgb(255 230 200 / 0)), var(--hot);
+	box-shadow:
+		inset 0 -4px 6px rgb(120 30 0 / 0.35),
+		0 14px 22px -10px rgb(5 10 60 / 0.8);
+	transform: scale(1.14);
+	z-index: 1;
+}
+.wire-dial {
+	grid-column: 1 / -1;
+	display: grid;
+	gap: 0.25rem;
+}
+.wire-label {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0 0.75rem;
+	font-size: 1.125rem;
+}
+.wire-dial input {
+	appearance: none;
+	width: 100%;
+	height: 2.75rem;
+	margin: 0;
+	background: none;
+	cursor: grab;
+}
+.wire-dial input:active {
+	cursor: grabbing;
+}
+.wire-dial input::-webkit-slider-runnable-track {
+	height: 0.875rem;
+	border-radius: 99rem;
+	background: rgb(9 16 74 / 0.5);
+	box-shadow: inset 0 2px 4px rgb(5 10 60 / 0.6);
+}
+.wire-dial input::-moz-range-track {
+	height: 0.875rem;
+	border-radius: 99rem;
+	background: rgb(9 16 74 / 0.5);
+}
+.wire-dial input::-webkit-slider-thumb {
+	appearance: none;
+	width: 2.5rem;
+	height: 2.5rem;
+	margin-top: -0.8125rem;
+	border-radius: 50%;
+	background:
+		radial-gradient(circle at 40% 22%, #fff 0 8%, rgb(255 255 255 / 0) 36%),
+		radial-gradient(circle at 50% 42%, #ffd0be, var(--hot) 58%, #b83308);
+	box-shadow: 0 8px 14px -4px rgb(5 10 60 / 0.8);
+}
+.wire-dial input::-moz-range-thumb {
+	width: 2.5rem;
+	height: 2.5rem;
+	border: 0;
+	border-radius: 50%;
+	background: radial-gradient(circle at 50% 42%, #ffd0be, var(--hot) 58%, #b83308);
+}
+.wire-answer {
+	--size: min(20.5vw, 35dvh, 20rem);
+	/* It jumps over the bytes when it changes and must not catch their clicks. */
+	pointer-events: none;
+	font: 400 var(--size) / 1.36 var(--loud);
+	height: calc(var(--size) * 1.36);
+	display: grid;
+	align-items: center;
+	justify-content: end;
+	white-space: nowrap;
+	color: #e8eefc;
+}
+.wire-answer.is-word {
+	font-size: calc(var(--size) * 0.53);
+	color: var(--yellow);
+}
+.wire-answer.is-new {
+	animation: wire-stamp 0.45s var(--spring);
+}
+@keyframes wire-stamp {
+	from {
+		scale: 1.14 0.86;
+	}
+}
+.wire-said {
+	display: grid;
+	grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+	gap: 0.75rem clamp(1.5rem, 4vw, 4rem);
+}
+.wire-said .actions,
+.wire-count {
+	grid-column: 2;
+}
+.wire-why {
+	font-size: clamp(1.125rem, 1.6vw, 1.375rem);
+	line-height: 1.4;
+	font-weight: 600;
+	min-height: 4.2em;
+	overflow-wrap: anywhere;
+	grid-row: span 3;
+}
+.wire-found {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 0.5rem;
+	font-weight: 700;
+}
+.wire-found li {
+	min-width: 2.75rem;
+	padding: 0.35rem 0.9rem;
+	border-radius: 99rem;
+	text-align: center;
+	background: rgb(9 16 74 / 0.42);
+}
+.wire-found .is-seen {
+	background: #e8eefc;
+	color: #101c74;
+}
+.wire-found .is-now {
+	background: var(--yellow);
+	color: var(--pine);
+}
+.wire .actions {
+	min-height: 3.5rem;
+}
+.wire button.plain,
+.table button.plain {
+	border: 0;
+	padding: 0;
+	background: none;
+	cursor: pointer;
+}
+
+@media (max-width: 860px) {
+	.wire,
+	.wire-said {
+		grid-template-columns: minmax(0, 1fr);
+	}
+	.wire-part {
+		flex-wrap: wrap;
+		min-width: calc(min(var(--n), 7) * 2.75rem);
+	}
+	.wire-said .actions,
+	.wire-count {
+		grid-column: 1;
+	}
+	.wire-answer {
+		--size: 33vw;
+		justify-content: start;
+	}
+	.wire-play > :first-child {
+		gap: 0.4rem;
+	}
+	.byte {
+		min-width: 2.75rem;
+		min-height: 3.5rem;
+	}
+	.wire-why {
+		min-height: 5.6em;
+	}
+}

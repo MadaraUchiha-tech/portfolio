@@ -1,0 +1,173 @@
+.keys {
+	background: var(--pine);
+	color: var(--mint);
+	display: grid;
+	justify-items: center;
+	text-align: center;
+	gap: 1rem;
+}
+.keys h2 {
+	font-size: clamp(2.5rem, 8.4vw, 8.5rem);
+}
+.keys-play {
+	--yes-0: 0;
+	--yes-1: 0;
+	--drop: min(27vw, 24rem, 40dvh);
+	position: relative;
+	width: 100%;
+	height: calc(var(--drop) + 9rem);
+	margin-block: 1rem 2rem;
+}
+.keys-liquid {
+	position: absolute;
+	inset: -4rem calc(var(--side) * -1) 3rem;
+	filter: url(#flow);
+	pointer-events: none;
+}
+.keys-liquid i,
+.key {
+	position: absolute;
+	top: 1.5rem;
+	left: calc(50% - var(--drop) / 2);
+	width: var(--drop);
+	height: var(--drop);
+	border-radius: 50%;
+	transition: transform 0.7s var(--spring);
+}
+.keys-liquid i {
+	top: 5.5rem;
+	/* The filter blurs this, and what is left is the light on a wet drop. */
+	background: radial-gradient(circle at 50% 30%, #ffa47f, var(--hot) 48%, #d8420f 82%, #a92d05);
+}
+.keys-liquid i:first-child,
+.key {
+	transform: translateX(calc(var(--drop) * -0.92 + var(--yes-0) * var(--drop) * 0.38))
+		scale(calc(1 - var(--yes-0) * 0.05));
+}
+.keys-liquid i:nth-child(2) {
+	transform: translateX(calc(var(--drop) * 0.92 - var(--yes-1) * var(--drop) * 0.38))
+		scale(calc(1 - var(--yes-1) * 0.05));
+}
+.key + .key {
+	transform: translateX(calc(var(--drop) * 0.92 - var(--yes-1) * var(--drop) * 0.38))
+		scale(calc(1 - var(--yes-1) * 0.05));
+}
+.key {
+	border: 0;
+	padding: 0;
+	background: none;
+	color: var(--pine);
+	cursor: pointer;
+	touch-action: none;
+	user-select: none;
+	-webkit-user-select: none;
+	display: grid;
+	place-content: center;
+	gap: 0.25rem;
+	font-weight: 700;
+	font-size: clamp(1rem, 1.6vw, 1.375rem);
+}
+.key:focus-visible {
+	border-radius: 50%;
+	outline-offset: 10px;
+	color: var(--pine);
+	outline-color: var(--mint);
+}
+/* A window's reflection and the light from below, crisp on top of the soft drop. */
+.key::before,
+.key::after {
+	content: "";
+	position: absolute;
+	left: 50%;
+	border-radius: 50%;
+	pointer-events: none;
+	transition: opacity 0.3s;
+}
+.key::before {
+	top: 3.5%;
+	width: 54%;
+	height: 19%;
+	translate: -50% 0;
+	background: linear-gradient(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.12));
+	border-radius: 50% / 62% 62% 38% 38%;
+}
+.key::after {
+	bottom: 5%;
+	width: 56%;
+	height: 13%;
+	translate: -50% 0;
+	background: radial-gradient(50% 50%, rgb(255 226 190 / 0.75), rgb(255 226 190 / 0));
+}
+.is-paid .key::before,
+.is-paid .key::after {
+	opacity: 0;
+}
+.key b {
+	position: relative;
+	z-index: 1;
+	font: 400 calc(var(--drop) * 0.34) / 1.35 var(--loud);
+}
+.key b,
+.key span {
+	transition: opacity 0.25s;
+}
+.keys-sum {
+	position: absolute;
+	inset: 1.5rem 0 auto;
+	height: var(--drop);
+	display: grid;
+	place-items: center;
+	font: 400 calc(var(--drop) * 0.4) / 1 var(--loud);
+	color: var(--pine);
+	opacity: 0;
+	scale: 0.7;
+	transition:
+		opacity 0.3s 0.15s,
+		scale 0.6s var(--spring) 0.15s;
+	pointer-events: none;
+}
+.is-paid .keys-sum {
+	opacity: 1;
+	scale: 1;
+}
+.is-paid .key :is(b, span) {
+	opacity: 0;
+}
+.is-paid .keys-liquid i:first-child {
+	transform: translateX(calc(var(--drop) * -0.36)) scale(1.02);
+}
+.is-paid .keys-liquid i:nth-child(2) {
+	transform: translateX(calc(var(--drop) * 0.36)) scale(1.02);
+}
+.keys-said {
+	position: absolute;
+	inset: auto 0 2.6rem;
+	font-size: clamp(1.125rem, 1.75vw, 1.5rem);
+	font-weight: 650;
+}
+.keys-again {
+	position: absolute;
+	left: 50%;
+	bottom: -0.4rem;
+	translate: -50% 0;
+	border: 0;
+	background: none;
+	cursor: pointer;
+}
+.keys .links {
+	justify-content: center;
+}
+
+@media (max-width: 760px) {
+	.keys-play {
+		--drop: 35vw;
+	}
+	.keys-liquid i:first-child,
+	.key {
+		transform: translateX(calc(var(--drop) * -0.67 + var(--yes-0) * var(--drop) * 0.12));
+	}
+	.keys-liquid i:nth-child(2),
+	.key + .key {
+		transform: translateX(calc(var(--drop) * 0.67 - var(--yes-1) * var(--drop) * 0.12));
+	}
+}
