@@ -32,6 +32,7 @@ npm run build && npm run e2e   # the finished page in Chrome
 - `tools/bhttp-differential.ts` sends thousands of broken requests to the real C server and to the version on this page, and compares every byte of the answers.
 - `tools/make-table.ts` cuts the meeting and works out who really spoke.
 - `tools/record.ts` records the moving pictures on [my GitHub profile](https://github.com/MadaraUchiha-tech) from the running page.
+- `tools/headings.ts` draws the headings there.
 
 ## About the numbers
 
